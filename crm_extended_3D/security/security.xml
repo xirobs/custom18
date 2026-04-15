@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.module.category" id="module_management">
+            <field name="name">CRM Extended 3D</field>
+            <field name="description">User access level for this module</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="crm_extended_3D.group_crm_user" model="res.groups">
+            <field name="name">User: CRM</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+        <record id="crm_extended_3D.group_crm_manager" model="res.groups">
+            <field name="name">Manager: CRM</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('crm_extended_3D.group_crm_user'))]"/>
+        </record>
+        <record id="model_source_user" model="ir.model.access">
+            <field name="name">access_source_user</field>
+            <field name="model_id" ref="model_source"/>
+            <field name="group_id" ref="crm_extended_3D.group_crm_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+        <record id="model_source_manager" model="ir.model.access">
+            <field name="name">access_source_manager</field>
+            <field name="model_id" ref="model_source"/>
+            <field name="group_id" ref="crm_extended_3D.group_crm_manager"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        <record id="model_crm_quoted_product_user" model="ir.model.access">
+            <field name="name">access_crm_quoted_product_user</field>
+            <field name="model_id" ref="model_crm_quoted_product"/>
+            <field name="group_id" ref="crm_extended_3D.group_crm_user"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+        <record id="model_crm_quoted_product_manager" model="ir.model.access">
+            <field name="name">access_crm_quoted_product_manager</field>
+            <field name="model_id" ref="model_crm_quoted_product"/>
+            <field name="group_id" ref="crm_extended_3D.group_crm_manager"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+    </data>
+</odoo>
