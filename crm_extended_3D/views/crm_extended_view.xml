@@ -146,10 +146,12 @@
                 <xpath expr="//t[@t-name='card']//field[@name='name']" position="after">
 
                     <div class="text-muted small mb-1">
-                        Nro: <field name="lead_sequence"/> | Cola: <field name="sequence"/>
+                        Nro: <field name="lead_sequence"/>
                     </div>
                     <div class="text-muted small mb-1">
-                        Entrega: <field name="delivery_date"/>
+                        📅 <field name="order_date"/> 
+                        | 🚚 <field name="delivery_date"/>
+                        | 💲 <field name="remaining_payment"/> MXN
                     </div>
                     <div class="text-muted small mb-1">
                         <t t-set="color_idx" t-value="record.color and record.color.raw_value or 0"/>
@@ -171,6 +173,10 @@
                             <t t-if="record.priority and record.priority.raw_value == '1'"> Normal</t>
                             <t t-if="record.priority and record.priority.raw_value == '0'"> Baja</t>
                         </span>
+                    </div>
+                    <div class="text-muted small mb-1">
+                        <field name="partner_name"/>
+                        <field name="partner_id"/>
                     </div>
 
                 </xpath>
@@ -248,7 +254,7 @@
                             </div>
                         </div>
                     </div>
-                </xpath>
+                </xpath> 
                 <!-- de donde procede el leads-->
                 <xpath expr="//field[@name='tag_ids']" position="after">
                     <field name="source_id"/>
@@ -274,14 +280,6 @@
             <field name="inherit_id" ref="crm.crm_lead_view_form"/>
             <field name="arch" type="xml">
                 <xpath expr="//page[@name='extra']" position="before">
-                    <page string="Quoted Products" name="quoted_products" invisible="stage_name in ['Leads','Calificados', 'Cotizados']">
-                        <field name="quoted_product_ids">
-                            <list editable="bottom">
-                                <field name="product_id"/>
-                                <field name="quantity"/>
-                            </list>
-                        </field>
-                    </page>
                     <!-- Proceso de impresión 3D: diseño → entrega -->
                     <page string="Operaciones" name="print_process" invisible="stage_name in ['Leads','Calificados']">
                         <div class="mb-2">

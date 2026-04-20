@@ -21,7 +21,7 @@ class CrmExtended3D(models.Model):
 
     _order = "priority desc, sequence asc, id desc"
     target_company_id = fields.Many2one(comodel_name='res.company', string='Target Company',help="Select the company to duplicate the opportunity to when won.")  # type: ignore
-    product_id = fields.Many2one('product.product', string='Product', required=True)  # type: ignore
+    product_id = fields.Many2one('product.product', string='Product')  # type: ignore
     quantity = fields.Float(string='Quantity', default=1.0)
     order_date = fields.Date(string='Fecha de pedido',default=fields.Date.today())
     delivery_date = fields.Date(string='Fecha de entrega',compute="_compute_delivery_date",store=True)

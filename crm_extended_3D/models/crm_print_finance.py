@@ -70,11 +70,11 @@ class CrmLeadFinance(models.Model):
 
     filament_grams = fields.Float("Gramos usados")
 
-    print_hours = fields.Float("Horas impresión")
+    print_hours = fields.Integer("Horas impresión")
     print_time_minutes = fields.Integer("Minutos impresión")
     print_time_seconds = fields.Integer("Segundos impresión")
 
-    dead_time_hours = fields.Float("Tiempo muerto")
+    dead_time_hours = fields.Integer("Tiempo muerto")
     dead_time_minutes = fields.Integer("Minutos tiempo muerto")
     dead_time_seconds = fields.Integer("Segundos tiempo muerto")
 

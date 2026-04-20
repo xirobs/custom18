@@ -42,19 +42,23 @@
 
                         <!-- 2) Bloque datos de impresión -->
                         <group string="2) Datos de impresión">
-                            <field name="filament_id"/>
-                            <field name="filament_grams"/>
-                            <field name="print_hours"/>
-                            <field name="print_time_minutes"/>
-                            <field name="print_time_seconds"/>
-                            <field name="dead_time_hours"/>
-                            <field name="dead_time_minutes"/>
-                            <field name="dead_time_seconds"/>
-                            <field name="units"/>
-                            <field name="mo_concept_hours"/>
-                            <field name="mo_design_hours"/>
-                            <field name="mo_operation_hours"/>
-                            <field name="mo_postprocess_hours"/>
+                            <group>
+                                <field name="filament_id"/>
+                                <field name="filament_grams"/>
+                                <field name="print_hours"/>
+                                <field name="print_time_minutes"/>
+                                <field name="print_time_seconds"/>
+                                <field name="units"/>
+                            </group>
+                            <group>
+                                <field name="dead_time_hours"/>
+                                <field name="dead_time_minutes"/>
+                                <field name="dead_time_seconds"/>
+                                <field name="mo_concept_hours"/>
+                                <field name="mo_design_hours"/>
+                                <field name="mo_operation_hours"/>
+                                <field name="mo_postprocess_hours"/>
+                            </group>
                         </group>
 
                         <!-- 3) Bloque accesorios -->
@@ -85,11 +89,15 @@
                                 <field name="price_distributor" readonly="1"/>
                             </group>
                             <group string="Precio por tramo de piezas">
-                                <field name="price_1_12" readonly="1"/>
-                                <field name="price_12_24" readonly="1"/>
-                                <field name="price_24_plus" readonly="1"/>
-                                <field name="selected_unit_price" readonly="1"/>
-                                <field name="selected_total_price" readonly="1"/>
+                                <group>
+                                    <field name="price_1_12" readonly="1"/>
+                                    <field name="price_12_24" readonly="1"/>
+                                    <field name="price_24_plus" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="selected_unit_price" readonly="1"/>
+                                    <field name="selected_total_price" readonly="1"/>
+                                </group>
                             </group>
                         </group>
 
