@@ -60,7 +60,7 @@ class CrmExtended3D(models.Model):
         default='follow_up',
     )
 
-    amount = fields.Float(string='Importe', digits='Product Price', required=True)
+    amount = fields.Float(string='Importe', digits='Product Price')
     cost_type = fields.Selection(
         [
             ('material', 'Material'),
@@ -167,7 +167,7 @@ class CrmExtended3D(models.Model):
     margin_amount = fields.Float(
         string='Margen',
         compute='_compute_profitability',
-        store=True,
+        store=False,
         digits='Product Price',
         help="Margen = Ingreso previsto/real − Coste total."
     )
